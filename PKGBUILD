@@ -18,6 +18,7 @@ pkgname=(
 # upstream tag with '-' replaced by '_', e.g. 4.8-physx-0.4.0-beta -> 4.8_physx_0.4.0_beta
 pkgver=4.8_physx_0.4.0_beta
 _tag="${pkgver//_/-}"
+_godotver="${_tag%%-*}"
 pkgrel=1
 pkgdesc="Godot Engine with the NVIDIA PhysX 5 module (GPU physics, Blast, Flow, water, hair)"
 arch=(
@@ -92,25 +93,24 @@ prepare() {
     bsdtar -xf "${_t}" -C "${_t%.tpz}"
   done
 
-  cp -f "${_pkgsrc}-org.godotengine.Godot.desktop" "org.godotengine.Godot-physx.desktop"
+  # godot-physx-bin replaces the official godot package, so it keeps upstream's desktop entry
+  # (Exec=godot, Icon=godot) and file names; the .NET editor gets its own.
+  cp -f "${_pkgsrc}-org.godotengine.Godot.desktop" "org.godotengine.Godot.desktop"
   cp -f "${_pkgsrc}-org.godotengine.Godot.desktop" "org.godotengine.Godot-mono-physx.desktop"
-
-  desktop-file-edit --set-key="Exec" --set-value="godot-physx %f" "org.godotengine.Godot-physx.desktop"
   desktop-file-edit --set-key="Exec" --set-value="godot-mono-physx %f" "org.godotengine.Godot-mono-physx.desktop"
-
-  desktop-file-edit --set-icon="godot-physx" "org.godotengine.Godot-physx.desktop"
   desktop-file-edit --set-icon="godot-mono-physx" "org.godotengine.Godot-mono-physx.desktop"
-
-  desktop-file-edit --set-name="Godot Engine (PhysX)" "org.godotengine.Godot-physx.desktop"
   desktop-file-edit --set-name="Godot Engine Mono (PhysX)" "org.godotengine.Godot-mono-physx.desktop"
 }
 
-# $1: index into source_x86_64, $2: editor binary name inside the zip
+# $1: index into source_x86_64, $2: editor binary name inside the zip,
+# $3: command, icon and man page name, $4: desktop file ID (also names the MIME file)
 _package_common() {
   local source_array="source_${CARCH}[$1]"
   local source_url="${!source_array}"
   local source_artifact="${source_url##*/}"
   local _bin="$2"
+  local _cmd="$3"
+  local _id="$4"
   local _name="${pkgname%-bin}"
 
   # The editor finds the PhysX/Blast/Flow libs (and GodotSharp/) next to itself via $ORIGIN,
@@ -125,14 +125,13 @@ _package_common() {
     LICENSE.txt COPYRIGHT.txt godot_physx-LICENSE.txt PHYSX-LICENSE.md ALEMBIC-LICENSE.md
 
   cd "${srcdir}"
-  install -vDm644 "${_pkgsrc}-icon.svg" "${pkgdir}/usr/share/pixmaps/${_name}.svg"
-  install -vDm644 "${_pkgsrc}-godot.6" "${pkgdir}/usr/share/man/man6/${_name}.6"
-  install -vDm644 "${_pkgsrc}-org.godotengine.Godot.xml" "${pkgdir}/usr/share/mime/packages/org.godotengine.Godot-${_name#godot-}.xml"
-  install -vDm644 "org.godotengine.Godot-${_name#godot-}.desktop" \
-    "${pkgdir}/usr/share/applications/org.godotengine.Godot-${_name#godot-}.desktop"
+  install -vDm644 "${_pkgsrc}-icon.svg" "${pkgdir}/usr/share/icons/hicolor/scalable/apps/${_cmd}.svg"
+  install -vDm644 "${_pkgsrc}-godot.6" "${pkgdir}/usr/share/man/man6/${_cmd}.6"
+  install -vDm644 "${_pkgsrc}-org.godotengine.Godot.xml" "${pkgdir}/usr/share/mime/packages/${_id}.xml"
+  install -vDm644 "${_id}.desktop" "${pkgdir}/usr/share/applications/${_id}.desktop"
 
   install -vd "${pkgdir}/usr/bin"
-  ln -vsf "/usr/lib/${_name}/${_bin}" "${pkgdir}/usr/bin/${_name}"
+  ln -vsf "/usr/lib/${_name}/${_bin}" "${pkgdir}/usr/bin/${_cmd}"
 }
 
 # $1: platform part of the .tpz name, e.g. linux-x86_64 or linux-x86_64-dotnet
@@ -165,14 +164,19 @@ package_godot-physx-bin() {
     "${_pkgbase}-export-templates-windows-bin: export to Windows"
     "${_pkgbase}-export-templates-android-bin: export to Android"
   )
+  # Drop-in replacement for the official godot package: same command, desktop entry,
+  # icon, man page and MIME file, so installing this one removes godot.
   provides=(
     "${pkgname%-bin}=${pkgver}"
+    "godot=${_godotver}"
   )
   conflicts=(
     "${pkgname%-bin}"
+    'godot'
   )
 
-  _package_common 0 "godot.linuxbsd.editor.x86_64"
+  _package_common 0 "godot.linuxbsd.editor.x86_64" "godot" "org.godotengine.Godot"
+  ln -vsf "godot" "${pkgdir}/usr/bin/${pkgname%-bin}"
 }
 
 package_godot-mono-physx-bin() {
@@ -194,7 +198,7 @@ package_godot-mono-physx-bin() {
     "${pkgname%-bin}"
   )
 
-  _package_common 1 "godot.linuxbsd.editor.x86_64.mono"
+  _package_common 1 "godot.linuxbsd.editor.x86_64.mono" "godot-mono-physx" "org.godotengine.Godot-mono-physx"
 }
 
 package_godot-physx-export-templates-linux-bin() {

@@ -47,7 +47,9 @@ pkgname = godot-physx-bin
 	optdepends = godot-physx-export-templates-windows-bin: export to Windows
 	optdepends = godot-physx-export-templates-android-bin: export to Android
 	provides = godot-physx=4.8_physx_0.4.0_beta
+	provides = godot=4.8
 	conflicts = godot-physx
+	conflicts = godot
 
 pkgname = godot-mono-physx-bin
 	pkgdesc = Godot Engine with the NVIDIA PhysX 5 module (GPU physics, Blast, Flow, water, hair) - C#/.NET edition
