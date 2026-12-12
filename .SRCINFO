@@ -1,0 +1,96 @@
+pkgbase = godot-physx-bin
+	pkgdesc = Godot Engine with the NVIDIA PhysX 5 module (GPU physics, Blast, Flow, water, hair)
+	pkgver = 4.8_physx_0.4.0_beta
+	pkgrel = 1
+	url = https://github.com/uno1982/godot
+	arch = x86_64
+	license = MIT
+	license = BSD-3-Clause
+	makedepends = desktop-file-utils
+	noextract = godot-4.8-physx-0.4.0-beta-linux-x86_64-editor.zip
+	noextract = godot-4.8-physx-0.4.0-beta-linux-x86_64-dotnet-editor.zip
+	noextract = godot-4.8-physx-0.4.0-beta-linux-x86_64-export-templates.tpz
+	noextract = godot-4.8-physx-0.4.0-beta-windows-x86_64-export-templates.tpz
+	noextract = godot-4.8-physx-0.4.0-beta-android-arm64-export-templates.tpz
+	noextract = godot-4.8-physx-0.4.0-beta-linux-x86_64-dotnet-export-templates.tpz
+	noextract = godot-4.8-physx-0.4.0-beta-windows-x86_64-dotnet-export-templates.tpz
+	options = !strip
+	options = !debug
+	source = godot-4.8-physx-0.4.0-beta-org.godotengine.Godot.desktop::https://raw.githubusercontent.com/uno1982/godot/4.8-physx-0.4.0-beta/misc/dist/linux/org.godotengine.Godot.desktop
+	source = godot-4.8-physx-0.4.0-beta-org.godotengine.Godot.xml::https://raw.githubusercontent.com/uno1982/godot/4.8-physx-0.4.0-beta/misc/dist/linux/org.godotengine.Godot.xml
+	source = godot-4.8-physx-0.4.0-beta-godot.6::https://raw.githubusercontent.com/uno1982/godot/4.8-physx-0.4.0-beta/misc/dist/linux/godot.6
+	source = godot-4.8-physx-0.4.0-beta-icon.svg::https://raw.githubusercontent.com/uno1982/godot/4.8-physx-0.4.0-beta/misc/logo/icon.svg
+	source = https://github.com/uno1982/godot/releases/download/4.8-physx-0.4.0-beta/godot-4.8-physx-0.4.0-beta-linux-x86_64-export-templates.tpz
+	source = https://github.com/uno1982/godot/releases/download/4.8-physx-0.4.0-beta/godot-4.8-physx-0.4.0-beta-windows-x86_64-export-templates.tpz
+	source = https://github.com/uno1982/godot/releases/download/4.8-physx-0.4.0-beta/godot-4.8-physx-0.4.0-beta-android-arm64-export-templates.tpz
+	source = https://github.com/uno1982/godot/releases/download/4.8-physx-0.4.0-beta/godot-4.8-physx-0.4.0-beta-linux-x86_64-dotnet-export-templates.tpz
+	source = https://github.com/uno1982/godot/releases/download/4.8-physx-0.4.0-beta/godot-4.8-physx-0.4.0-beta-windows-x86_64-dotnet-export-templates.tpz
+	sha256sums = e62c1dda56eae7464d8bcefa1af6604d95b2219f2fa56e528cf7ffdce82ed6c3
+	sha256sums = 16f3c4bbb80ccadde2bf4ab5681b60418aeab91ec98fc156a286af192890d891
+	sha256sums = 945ea46cded50c1b6efb521efc7a77b9596f79dc8ec55374c4a523f9810c5590
+	sha256sums = 1443ae974842b81765d5b50e6a729ebbf41eba2e9e515ab0919f2ea5c8b8f475
+	sha256sums = bc8f629b6c63b9d9bcb8d917721fa96be457d2f71a2f2c546a56c77c12f5d56a
+	sha256sums = 0a817c56cc7297ff60150e9efc2230cd7fac18dadb336cde9e5a4e0d6091218a
+	sha256sums = f8342a698b7a819066a5de0f775c6f26dfe603cf3d9f8304e551b6020cc1a56f
+	sha256sums = 5134ff86f392e24e0ced7909338006faf52086be08718f7899d80c0b2c8786d5
+	sha256sums = ec1951a3370d305264d4a72152d4d9d3852d07e81dec049fa3106923f412c31b
+	source_x86_64 = https://github.com/uno1982/godot/releases/download/4.8-physx-0.4.0-beta/godot-4.8-physx-0.4.0-beta-linux-x86_64-editor.zip
+	source_x86_64 = https://github.com/uno1982/godot/releases/download/4.8-physx-0.4.0-beta/godot-4.8-physx-0.4.0-beta-linux-x86_64-dotnet-editor.zip
+	sha256sums_x86_64 = d84b801ae4700e11649ff0226c124e43be6d7fbd83455d8eed7af08dbea001d9
+	sha256sums_x86_64 = 573c7896ee761019351ef288c208ff8f2c05943ecfcae1f3cb3de5463fbcdf25
+
+pkgname = godot-physx-bin
+	depends = gcc-libs
+	depends = glibc
+	optdepends = nvidia-utils: GPU (CUDA) PhysX simulation
+	optdepends = godot-physx-export-templates-linux-bin: export to Linux
+	optdepends = godot-physx-export-templates-windows-bin: export to Windows
+	optdepends = godot-physx-export-templates-android-bin: export to Android
+	provides = godot-physx=4.8_physx_0.4.0_beta
+	conflicts = godot-physx
+
+pkgname = godot-mono-physx-bin
+	pkgdesc = Godot Engine with the NVIDIA PhysX 5 module (GPU physics, Blast, Flow, water, hair) - C#/.NET edition
+	depends = gcc-libs
+	depends = glibc
+	depends = dotnet-sdk>=10
+	optdepends = nvidia-utils: GPU (CUDA) PhysX simulation
+	optdepends = godot-mono-physx-export-templates-linux-bin: export to Linux
+	optdepends = godot-mono-physx-export-templates-windows-bin: export to Windows
+	provides = godot-mono-physx=4.8_physx_0.4.0_beta
+	conflicts = godot-mono-physx
+
+pkgname = godot-physx-export-templates-linux-bin
+	pkgdesc = Export templates for Godot Engine with the NVIDIA PhysX 5 module - Linux x86_64
+	install = godot-physx-export-templates.install
+	arch = any
+	provides = godot-physx-export-templates-linux=4.8_physx_0.4.0_beta
+	conflicts = godot-physx-export-templates-linux
+
+pkgname = godot-physx-export-templates-windows-bin
+	pkgdesc = Export templates for Godot Engine with the NVIDIA PhysX 5 module - Windows x86_64
+	install = godot-physx-export-templates.install
+	arch = any
+	provides = godot-physx-export-templates-windows=4.8_physx_0.4.0_beta
+	conflicts = godot-physx-export-templates-windows
+
+pkgname = godot-physx-export-templates-android-bin
+	pkgdesc = Export templates for Godot Engine with the NVIDIA PhysX 5 module - Android arm64
+	install = godot-physx-export-templates.install
+	arch = any
+	provides = godot-physx-export-templates-android=4.8_physx_0.4.0_beta
+	conflicts = godot-physx-export-templates-android
+
+pkgname = godot-mono-physx-export-templates-linux-bin
+	pkgdesc = C#/.NET export templates for Godot Engine with the NVIDIA PhysX 5 module - Linux x86_64
+	install = godot-physx-export-templates.install
+	arch = any
+	provides = godot-mono-physx-export-templates-linux=4.8_physx_0.4.0_beta
+	conflicts = godot-mono-physx-export-templates-linux
+
+pkgname = godot-mono-physx-export-templates-windows-bin
+	pkgdesc = C#/.NET export templates for Godot Engine with the NVIDIA PhysX 5 module - Windows x86_64
+	install = godot-physx-export-templates.install
+	arch = any
+	provides = godot-mono-physx-export-templates-windows=4.8_physx_0.4.0_beta
+	conflicts = godot-mono-physx-export-templates-windows

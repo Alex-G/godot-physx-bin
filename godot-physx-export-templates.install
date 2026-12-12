@@ -1,0 +1,19 @@
+_tpl_dir=/usr/share/godot-physx/export_templates
+
+post_install() {
+  local d
+  echo "==> Godot only reads export templates from ~/.local/share/godot/export_templates/."
+  echo "==> As each user who exports, link the installed set there:"
+  echo "      mkdir -p ~/.local/share/godot/export_templates"
+  for d in "${_tpl_dir}"/*/; do
+    [ -d "$d" ] || continue
+    d="${d%/}"
+    echo "      ln -sfn ${d} ~/.local/share/godot/export_templates/${d##*/}"
+  done
+  echo "==> The official Godot templates of the same version use the same folder name,"
+  echo "==> so move any existing one aside first."
+}
+
+post_upgrade() {
+  post_install
+}
